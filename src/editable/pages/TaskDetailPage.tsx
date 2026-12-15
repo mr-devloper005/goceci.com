@@ -108,25 +108,6 @@ export function TaskDetailView({ task, post, related, comments = [] }: { task: T
   )
 }
 
-function ratingOf(post: SitePost) {
-  const real = Number(getContent(post).rating)
-  if (real >= 1 && real <= 5) return Math.round(real * 10) / 10
-  return 4.3
-}
-
-function DetailMeta({ post, category, center = false }: { post: SitePost; category?: string; center?: boolean }) {
-  const rating = ratingOf(post)
-  return (
-    <div className={`mt-4 flex flex-wrap items-center gap-3 ${center ? 'justify-center' : ''}`}>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Star key={i} className={`h-4 w-4 ${i < Math.round(rating) ? 'fill-[var(--tk-accent)] text-[var(--tk-accent)]' : 'fill-[var(--tk-line)] text-[var(--tk-line)]'}`} />
-      ))}
-      <span className="text-sm font-bold">{rating.toFixed(1)}</span>
-      {category ? <span className="rounded-full bg-[var(--tk-accent-soft)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--tk-accent)]">{category}</span> : null}
-    </div>
-  )
-}
-
 function BackLink({ task }: { task: TaskKey }) {
   const taskConfig = getTaskConfig(task)
   return (
@@ -153,7 +134,6 @@ function HeaderCard({ task, post, icon, badge }: { task: TaskKey; post: SitePost
             </div>
             <p className="mt-5 text-[11px] font-black uppercase tracking-[0.2em] text-[var(--tk-accent)]">{badge}</p>
             <h1 className="editable-display mt-3 text-3xl font-black leading-[1.05] tracking-[-0.04em] sm:text-4xl">{post.title}</h1>
-            <DetailMeta post={post} category={categoryOf(post, badge)} />
             {leadText(post) ? <p className="mt-5 text-base leading-8 text-[var(--tk-muted)]">{leadText(post)}</p> : null}
           </div>
         </div>
@@ -236,7 +216,6 @@ function ClassifiedDetail({ post, related }: { post: SitePost; related: SitePost
               </div>
               <p className="mt-5 text-[11px] font-black uppercase tracking-[0.2em] text-[var(--tk-accent)]">Classified</p>
               <h1 className="editable-display mt-3 text-3xl font-black leading-[1.05] tracking-[-0.04em] sm:text-4xl">{post.title}</h1>
-              <DetailMeta post={post} category={categoryOf(post, 'Classified')} />
               {leadText(post) ? <p className="mt-5 text-base leading-8 text-[var(--tk-muted)]">{leadText(post)}</p> : null}
             </div>
           </div>
@@ -369,7 +348,6 @@ function ProfileDetail({ post, related }: { post: SitePost; related: SitePost[] 
               </div>
               <h2 className="mt-5 text-2xl font-black tracking-[-0.03em]">{post.title}</h2>
               {role ? <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--tk-accent)]">{role}</p> : null}
-              <DetailMeta post={post} center />
               <ContactAction website={website} email={email} bare />
             </div>
             {mapSrc ? <MapBox src={mapSrc} label={getField(post, ['location', 'address', 'city']) || post.title} /> : null}

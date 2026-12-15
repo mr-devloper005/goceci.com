@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, BriefcaseBusiness, ChevronDown, FileText, Search, Star, UserRound } from 'lucide-react'
+import { ArrowUpRight, BriefcaseBusiness, ChevronDown, FileText, Search, UserRound } from 'lucide-react'
 import { buildTaskMetadata } from '@/lib/seo'
 import { CATEGORY_OPTIONS, normalizeCategory } from '@/lib/categories'
 import { fetchPaginatedTaskPosts, buildPostUrl } from '@/lib/task-data'
@@ -190,24 +190,6 @@ export function TaskArchiveView({ task, posts, pagination, category, basePath }:
   )
 }
 
-function ratingOf(post: SitePost) {
-  const real = Number(getContent(post).rating)
-  if (real >= 1 && real <= 5) return Math.round(real * 10) / 10
-  return 4.2
-}
-
-function RatingLine({ post }: { post: SitePost }) {
-  const rating = ratingOf(post)
-  return (
-    <div className="mt-3 flex items-center gap-2">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Star key={i} className={`h-4 w-4 ${i < Math.round(rating) ? 'fill-[var(--tk-accent)] text-[var(--tk-accent)]' : 'fill-[var(--tk-line)] text-[var(--tk-line)]'}`} />
-      ))}
-      <span className="text-sm font-semibold text-[var(--tk-text)]">{rating.toFixed(1)}</span>
-    </div>
-  )
-}
-
 function metaBits(post: SitePost) {
   const location = getField(post, ['location', 'address', 'city', 'state']) || 'Featured location'
   const domain = (getField(post, ['website', 'url']) || post.slug || post.title || 'site').replace(/^https?:\/\//i, '').replace(/\/$/, '').toUpperCase()
@@ -232,7 +214,6 @@ function FeaturedArchiveCard({ post, href, task }: { post: SitePost; href: strin
           <span className="rounded-full bg-[#ff7a1a] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white">{location}</span>
         </div>
         <h2 className="mt-4 text-3xl font-black leading-tight tracking-[-0.03em]">{post.title}</h2>
-        <RatingLine post={post} />
         <p className="mt-3 text-sm leading-7 text-[var(--tk-muted)]">{getSummary(post)}</p>
         <div className="mt-5 flex items-center justify-between border-t border-[var(--tk-line)] pt-4 text-sm">
           <span className="text-[var(--tk-muted)]">{getCategory(post, task)}</span>
